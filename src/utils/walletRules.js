@@ -14,6 +14,9 @@ export const coinsToVnd = (coins) => coins * 1000
 // EXPIRED is not final: a late transfer can still turn it PAID, so polling continues.
 export const isFinal = (status) => status === 'PAID'
 
+// SePay: paymentUrl is a VietQR image for banking apps, paid by a real transfer.
+export const isBankQr = (topUp) => topUp?.provider === 'SEPAY'
+
 export const ENTRY_LABELS = {
   TOP_UP: 'Nạp coin',
   BOOKING_DEPOSIT: 'Đặt cọc',
