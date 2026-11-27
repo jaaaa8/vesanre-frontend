@@ -162,7 +162,7 @@ export default function TopUpDialog({ onClose, onPaid, onToast }) {
             <>
               <div className="wl-qr-wrap">
                 {isBankQr(topUp) ? (
-                  <img className="wl-qr" src={topUp.paymentUrl} width={240} alt="Mã VietQR chuyển khoản" />
+                  <img src={topUp.paymentUrl} width={240} alt="Mã VietQR chuyển khoản" />
                 ) : (
                   <QrCode value={topUp.paymentUrl} />
                 )}
