@@ -32,6 +32,29 @@ test('TC-FE-LOGIN-04: bỏ trống mật khẩu', async ({ page }) => {
   await fillLogin(page, EMAIL, '')
   await expect(page.getByRole('alert')).toHaveText('Vui lòng nhập mật khẩu.')
 })
+.
+test('TC-FE-LOGIN-06: quên mật khẩu mở trang đặt lại mật khẩu', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByRole('button', { name: 'Quên mật khẩu?' }).click()
+  await expect(page).toHaveURL(/quen-mat-khau|forgot-password/, { timeout: 3000 })
+})
+
+test('TC-FE-LOGIN-07: đăng nhập Google chuyển sang trang Google', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByRole('button', { name: 'Google' }).click()
+  await expect(page).toHaveURL(/accounts\.google\.com/, { timeout: 3000 })
+})
+
+test('TC-FE-LOGIN-08: sai mật khẩu 5 lần thì tạm khoá đăng nhập', async ({ page }) => {
+  await page.goto('/login')
+  await page.getByLabel('Email').fill('khach2@vesanre.demo')
+  await page.locator('#loginPw').fill('SaiMatKhau@1')
+  for (let i = 0; i < 6; i++) {
+    await page.getByRole('button', { name: /ĐĂNG NHẬP/ }).click()
+    await expect(page.getByRole('button', { name: /ĐĂNG NHẬP/ })).toBeEnabled()
+  }
+  await expect(page.getByRole('alert')).toContainText(/khoá|khóa|thử lại sau/, { timeout: 3000 })
+})
 
 test('TC-FE-LOGIN-05: đăng nhập có ?next quay lại đúng trang', async ({ page }) => {
   await page.goto('/login?next=/profile')
