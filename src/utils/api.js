@@ -7,12 +7,12 @@ export class ApiError extends Error {
   constructor(message, status, detail = message) {
     super(message)
     this.status = status
-    // Raw backend text, kept for comparisons so the shown message can be translated freely.
+    // Text goc tu backend, giu lai de so sanh, nho vay thong bao hien thi co the dich tu do.
     this.detail = detail
   }
 }
 
-// Backend messages a customer meets while booking; anything else is shown as sent.
+// Thong bao backend ma khach gap khi dat san; cac thong bao khac hien nguyen van.
 const VI_MESSAGES = {
   'Insufficient coins': 'Số dư coin không đủ',
   'Slot is no longer available': 'Khung giờ này vừa có người đặt, hãy chọn giờ khác',
@@ -27,7 +27,7 @@ const VI_MESSAGES = {
   'Venue needs at least one ACTIVE court to submit': 'Cần lưu "Sân & lịch" trước khi gửi duyệt',
 }
 
-// auth: false skips the bearer token: an expired token on a permitAll endpoint still gets 401 from the resource server.
+// auth: false bo qua bearer token: token het han goi endpoint permitAll van bi resource server tra 401.
 async function request(path, options = {}) {
   const { auth = true, ...init } = options
   const session = auth ? getSession() : null
@@ -81,7 +81,7 @@ function fileForm(file) {
   return form
 }
 
-// Catalog
+// Danh muc
 const PUBLIC = { auth: false }
 export const getSports = () => request('/api/catalog/sports', PUBLIC)
 export const getAmenities = () => request('/api/catalog/amenities', PUBLIC)
@@ -91,7 +91,7 @@ export const getPublicVenue = (id) => request(`/api/catalog/venues/${id}`, PUBLI
 export const getVenueAvailability = (venueId, date) =>
   request(`/api/catalog/venues/${venueId}/availability${toQuery({ date })}`, PUBLIC)
 
-// Provider: shop
+// Nha cung cap: cua hang
 export const getShop = () => request('/api/provider/shop')
 export const updateShop = (body) => request('/api/provider/shop', json('PATCH', body))
 export const uploadShopLogo = (file) => request('/api/provider/shop/logo', { method: 'PUT', body: fileForm(file) })
@@ -99,7 +99,7 @@ export const deleteShopLogo = () => request('/api/provider/shop/logo', { method:
 export const submitShopChange = (body) => request('/api/provider/shop/change-request', json('POST', body))
 export const cancelChangeRequest = (id) => request(`/api/provider/change-requests/${id}/cancel`, { method: 'POST' })
 
-// Provider: venues
+// Nha cung cap: dia diem
 export const listVenues = () => request('/api/provider/venues')
 export const createVenue = (body) => request('/api/provider/venues', json('POST', body))
 export const getVenue = (id) => request(`/api/provider/venues/${id}`)
@@ -109,16 +109,16 @@ export const deleteVenue = (id) => request(`/api/provider/venues/${id}`, { metho
 export const submitVenue = (id) => request(`/api/provider/venues/${id}/submit`, { method: 'POST' })
 export const setVenueAmenities = (id, items) => request(`/api/provider/venues/${id}/amenities`, json('PUT', items))
 
-// Provider: venue setup (sport, court count, deposit, hours, prices)
+// Nha cung cap: thiet lap dia diem (mon the thao, so san, tien coc, gio mo cua, gia)
 export const getVenueSetup = (id) => request(`/api/provider/venues/${id}/setup`)
 export const setVenueSetup = (id, body) => request(`/api/provider/venues/${id}/setup`, json('PUT', body))
 
-// Provider: venue images
+// Nha cung cap: anh dia diem
 export const uploadImage = (id, file) => request(`/api/provider/venues/${id}/images`, { method: 'POST', body: fileForm(file) })
 export const reorderImages = (id, items) => request(`/api/provider/venues/${id}/images`, json('PUT', items))
 export const deleteImage = (id, imageId) => request(`/api/provider/venues/${id}/images/${imageId}`, { method: 'DELETE' })
 
-// Admin
+// Quan tri
 const post = (path, body) => request(path, body === undefined ? { method: 'POST' } : json('POST', body))
 
 export const listAdminProviders = (q) => request(`/api/admin/providers${toQuery(q)}`)
@@ -136,7 +136,7 @@ export const listChangeRequests = (q) => request(`/api/admin/change-requests${to
 export const approveChangeRequest = (id) => post(`/api/admin/change-requests/${id}/approve`)
 export const rejectChangeRequest = (id, reason) => post(`/api/admin/change-requests/${id}/reject`, { reason })
 
-// Admin: Sprint 4
+// Quan tri: Sprint 4
 export const listAdminUsers = (q) => request(`/api/admin/users${toQuery(q)}`)
 export const suspendUser = (id, reason) => post(`/api/admin/users/${id}/suspend`, { reason })
 export const reactivateUser = (id) => post(`/api/admin/users/${id}/reactivate`)
@@ -154,36 +154,36 @@ export const rejectWithdrawal = (id, reason) => post(`/api/admin/withdrawals/${i
 export const getTopShops = (q) => request(`/api/admin/reports/top-shops${toQuery(q)}`)
 export const getFinanceReport = (q) => request(`/api/admin/reports/finance${toQuery(q)}`)
 
-// Wallet
+// Vi
 export const getWallet = () => request('/api/wallet')
 export const getWalletEntries = (q) => request(`/api/wallet/entries${toQuery(q)}`)
 export const createTopUp = (coins) => post('/api/wallet/top-ups', { coins })
 export const getTopUp = (id) => request(`/api/wallet/top-ups/${id}`)
 export const simulateTopUpPaid = (id) => post(`/api/wallet/top-ups/${id}/simulate-paid`)
 
-// Bookings (customer)
+// Dat san (khach hang)
 export const createBooking = (body) => post('/api/bookings', body)
 export const listBookings = (q) => request(`/api/bookings${toQuery(q)}`)
 export const getBooking = (id) => request(`/api/bookings/${id}`)
 export const cancelBooking = (id, reason) => post(`/api/bookings/${id}/cancel`, reason ? { reason } : undefined)
 
-// Notifications
+// Thong bao
 export const listNotifications = (q) => request(`/api/notifications${toQuery(q)}`)
 export const markNotificationRead = (id) => post(`/api/notifications/${id}/read`)
 
-// Provider: bookings and shop wallet
+// Nha cung cap: luot dat san va vi cua hang
 export const listProviderBookings = (q) => request(`/api/provider/bookings${toQuery(q)}`)
 export const getProviderBooking = (id) => request(`/api/provider/bookings/${id}`)
 export const cancelProviderBooking = (id, reason) => post(`/api/provider/bookings/${id}/cancel`, { reason })
 export const getShopWallet = () => request('/api/provider/wallet')
 
-// Provider: Sprint 4
+// Nha cung cap: Sprint 4
 export const createWithdrawal = (body) => post('/api/provider/withdrawals', body)
 export const listShopWithdrawals = (q) => request(`/api/provider/withdrawals${toQuery(q)}`)
 export const listProviderReviews = (q) => request(`/api/provider/reviews${toQuery(q)}`)
 export const replyReview = (id, reply) => post(`/api/provider/reviews/${id}/reply`, { reply })
 export const getMonthlyBookings = (months) => request(`/api/provider/reports/monthly-bookings${toQuery({ months })}`)
 
-// Reviews
+// Danh gia
 export const createReview = (bookingId, body) => post(`/api/bookings/${bookingId}/review`, body)
 export const listVenueReviews = (venueId, q) => request(`/api/catalog/venues/${venueId}/reviews${toQuery(q)}`, PUBLIC)

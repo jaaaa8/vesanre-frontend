@@ -35,7 +35,7 @@ export function validatePricing(items) {
 const intIn = (v, min, max) => v !== '' && v != null && Number.isInteger(Number(v)) && Number(v) >= min && Number(v) <= max
 const wholeHour = (t) => t == null || /^\d{2}:00(:00)?$/.test(t)
 
-// Mirrors backend VenueSetupService.validate.
+// Giong VenueSetupService.validate o backend.
 export function setupError({ sportCode, courtCount, depositPercent, operatingHours, pricingRules }) {
   if (!intIn(courtCount, 1, 50)) return 'Số sân từ 1 đến 50'
   if (!sportCode) return 'Chọn môn thể thao'

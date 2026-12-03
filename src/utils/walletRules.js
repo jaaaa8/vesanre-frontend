@@ -11,10 +11,10 @@ export function topUpError(value) {
 
 export const coinsToVnd = (coins) => coins * 1000
 
-// EXPIRED is not final: a late transfer can still turn it PAID, so polling continues.
+// EXPIRED chua phai trang thai cuoi: chuyen khoan tre van co the thanh PAID, nen tiep tuc polling.
 export const isFinal = (status) => status === 'PAID'
 
-// SePay: paymentUrl is a VietQR image for banking apps, paid by a real transfer.
+// SePay: paymentUrl la anh VietQR cho app ngan hang, thanh toan bang chuyen khoan that.
 export const isBankQr = (topUp) => topUp?.provider === 'SEPAY'
 
 export const ENTRY_LABELS = {
@@ -28,7 +28,7 @@ export const secondsLeft = (expiresAt, now = Date.now()) => Math.max(0, Math.flo
 
 export const WITHDRAWAL_MIN = 100
 
-// Mirrors backend: fee = 20 + ceil(x * 5%) coins, payout = (x - fee) * 1000 VND.
+// Giong backend: phi = 20 + ceil(x * 5%) coin, tien nhan = (x - phi) * 1000 VND.
 export const withdrawalFee = (x) => 20 + Math.ceil((x * 5) / 100)
 export const withdrawalPayoutVnd = (x) => (x - withdrawalFee(x)) * 1000
 

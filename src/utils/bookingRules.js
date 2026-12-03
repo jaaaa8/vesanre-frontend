@@ -1,9 +1,9 @@
-// Mirrors backend BookingPricing: floor(subtotal * percent / 100 / 1000) coins.
+// Giong BookingPricing o backend: floor(subtotal * percent / 100 / 1000) coin.
 export const estimateDeposit = (subtotal, percent) => Math.floor((Number(subtotal) * percent) / 100000)
 
 export const startOptions = (slots) => slots.filter((s) => s.freeCourts > 0)
 
-// Hourly slots, 1–2h per booking: +1h always, +2h when one court is free for both hours.
+// Khung gio theo tung gio, moi luot 1-2h: +1h luon co, +2h khi mot san con trong ca hai gio.
 export function endOptions(slots, startIndex) {
   const first = slots[startIndex]
   const options = [{ endTime: first.end, minutes: 60, subtotal: Number(first.price) }]
@@ -43,7 +43,7 @@ export const PROVIDER_BOOKING_FILTERS = [
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const PROVIDER_STATUSES = PROVIDER_BOOKING_FILTERS.map(([key]) => key)
 
-// Backend answers 400 to a date filter without venueId, so date is dropped in that case.
+// Backend tra 400 khi loc theo ngay ma khong co venueId, nen bo date trong truong hop do.
 export function readProviderBookingParams(search) {
   const uuid = (key) => (UUID.test(search.get(key) ?? '') ? search.get(key) : '')
   const venueId = uuid('venueId')
