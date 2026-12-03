@@ -1,4 +1,4 @@
-// Invalid query values fall back to defaults: the backend answers 400 on an unknown enum or an int overflow.
+// Gia tri query sai thi quay ve mac dinh: backend tra 400 khi enum la hoac so nguyen bi tran.
 export function readListParams(search, statuses, extra = []) {
   const status = search.get('status')
   const page = search.get('page') ?? ''
@@ -18,7 +18,7 @@ export function readListParams(search, statuses, extra = []) {
   return params
 }
 
-// Changing any filter resets to page 0: page 3 of the old filter is usually empty under the new one.
+// Doi bat ky bo loc nao thi ve trang 0: trang 3 cua bo loc cu thuong rong voi bo loc moi.
 export function patchParams(params, patch) {
   const next = { ...params, ...patch }
   if (Object.keys(patch).some((k) => k !== 'page')) next.page = 0
@@ -62,7 +62,7 @@ export const AUDIT_ACTION_LABELS = {
 
 export const auditActionLabel = (action) => AUDIT_ACTION_LABELS[action] ?? action
 
-// A status-filtered list shrinks after a decision; an empty page > 0 hides Pagination, so step back.
+// Danh sach loc theo trang thai bi ngan lai sau khi duyet; trang > 0 rong se an Pagination nen phai lui lai.
 export const fallbackPage = (page, items, totalPages) => (items.length === 0 && page > 0 ? Math.max(totalPages - 1, 0) : null)
 
 const norm = (v) => (v == null ? '' : String(v))
@@ -83,5 +83,5 @@ export function parseDocuments(text) {
   }
 }
 
-// True when the URL carries a param whose raw value was discarded by readListParams.
+// True khi URL co tham so ma gia tri goc da bi readListParams bo qua.
 export const needsRewrite = (search, params) => Object.entries(params).some(([k, v]) => search.has(k) && search.get(k) !== String(v))

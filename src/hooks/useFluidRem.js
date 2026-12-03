@@ -4,8 +4,8 @@ const FONT_BASE = 16
 const BASE_W = 1920
 const COEF = 0.6666
 
-/* Fluid REM scaling ported from profile.html. Isolates the single
-   documentElement write inside a reusable hook. */
+/* Co gian REM theo man hinh, chuyen tu profile.html. Gom lan ghi
+   documentElement duy nhat vao mot hook dung lai duoc. */
 export function useFluidRem() {
   useEffect(() => {
     const fitRem = () => {

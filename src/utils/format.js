@@ -41,7 +41,7 @@ export const formatDecimal1 = (n) => Number(n).toFixed(1).replace('.', ',').repl
 
 const SHORT_WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
 
-// 'YYYY-MM-DD' (a calendar date, no time zone) → 'T7, 22/11/2026'.
+// 'YYYY-MM-DD' (ngay lich, khong mui gio) → 'T7, 22/11/2026'.
 export function formatDayDate(iso) {
   const [y, m, d] = iso.split('-').map(Number)
   return `${SHORT_WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]}, ${pad(d)}/${pad(m)}/${y}`

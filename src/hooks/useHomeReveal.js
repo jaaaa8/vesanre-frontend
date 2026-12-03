@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
-// Reveal-on-scroll via IntersectionObserver. Adds `.in` to [data-inview]
-// like index_2.html. Pending timers are tracked so unmount clears them
-// (no post-unmount DOM touches).
+// Hien phan tu khi cuon toi bang IntersectionObserver. Them `.in` vao [data-inview]
+// giong index_2.html. Theo doi cac timer dang cho de unmount xoa het
+// (khong dung vao DOM sau khi unmount).
 export function useHomeReveal() {
   useEffect(() => {
     const pending = new Set()

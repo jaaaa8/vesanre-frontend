@@ -17,7 +17,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Demo nạp coin bằng điện thoại
 
-Mã QR khi nạp coin chứa `paymentUrl` do backend tạo từ `app.payment.fake.base-url` (mặc định `http://localhost:8080`). Quét bằng điện thoại thì `localhost` là chính điện thoại nên trang giả lập không mở được. Frontend không tự sửa `paymentUrl`.
+Mã QR khi nạp coin chứa `paymentUrl` do backend tạo từ `app.payment.fake.base-url` (mặc định `http://localhost:8080`). Quét bằng điện thoại thì `localhost` là chính điện thoại nên trang giả lập không mở được. Frontend không tự sửa `paymentUrl`. Với cổng SePay (`provider` = `SEPAY`), `paymentUrl` là ảnh VietQR nên quét bằng app ngân hàng được, không phụ thuộc `localhost`.
 
 Để demo bằng điện thoại:
 

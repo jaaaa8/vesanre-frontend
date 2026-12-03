@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { coinsToVnd, ENTRY_LABELS, isFinal, secondsLeft, topUpError, withdrawalError, withdrawalFee, withdrawalPayoutVnd } from './walletRules.js'
+import { coinsToVnd, ENTRY_LABELS, isBankQr, isFinal, secondsLeft, topUpError, withdrawalError, withdrawalFee, withdrawalPayoutVnd } from './walletRules.js'
 
 test('isFinal chỉ PAID', () => {
   assert.equal(isFinal('PAID'), true)
@@ -38,4 +38,10 @@ test('withdrawalError', () => {
   assert.equal(withdrawalError('1101', 1100), 'Vượt quá số dư')
   assert.equal(withdrawalError('1100', 1100), null)
   assert.equal(withdrawalError('100', 100), null)
+})
+
+test('isBankQr chỉ khi provider SEPAY', () => {
+  assert.equal(isBankQr({ provider: 'SEPAY' }), true)
+  assert.equal(isBankQr({ provider: 'FAKE' }), false)
+  assert.equal(isBankQr(null), false)
 })

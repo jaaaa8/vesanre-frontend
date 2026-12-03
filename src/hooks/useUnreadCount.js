@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { listNotifications } from '../utils/api'
 import { getSession } from '../utils/auth'
 
-// null = not logged in or the request failed: callers render nothing.
+// null = chua dang nhap hoac request loi: noi goi khong render gi.
 export function useUnreadCount() {
   const [count, setCount] = useState(null)
 

@@ -6,7 +6,7 @@ export const SEARCH_SIZE = 12
 
 const DIGITS = /^\d{1,9}$/
 
-// Backend answers 400 to any of these out of range, so the URL is normalised before it is sent.
+// Backend tra 400 neu bat ky gia tri nao vuot gioi han, nen URL duoc chuan hoa truoc khi gui.
 export function readSearchParams(search) {
   const text = (key) => (search.get(key) ?? '').trim()
   const price = (key) => (DIGITS.test(search.get(key) ?? '') ? search.get(key) : '')
@@ -50,13 +50,13 @@ const LEGACY_SPORTS = { football: 'FOOTBALL_5', pickleball: 'PICKLEBALL', badmin
 
 export const legacySportCode = (slug) => (Object.hasOwn(LEGACY_SPORTS, slug) ? LEGACY_SPORTS[slug] : '')
 
-// 404/400 from availability are dead ends (venue gone, date rejected): retrying cannot help.
+// 404/400 tu availability la ngo cut (dia diem khong con, ngay bi tu choi): thu lai cung vo ich.
 const SLOT_ERRORS = { 404: 'Sân không còn hoạt động', 400: 'Ngày không hợp lệ, hãy chọn ngày khác' }
 export const slotErrorText = (status) => SLOT_ERRORS[status] ?? null
 
 export const formatRating = (avg, count) => (count === 0 ? 'Chưa có đánh giá' : `★ ${formatDecimal1(avg)} (${count} đánh giá)`)
 
-// Placeholder photos for venues without a cover; picked by id so a card keeps the same photo across reloads.
+// Anh tam cho dia diem chua co anh bia; chon theo id de the giu nguyen anh moi lan tai lai.
 const PLACEHOLDER_PHOTOS = [
   'photo-1574629810360-7efbbe195018',
   'photo-1546519638-68e109498ffc',
@@ -72,7 +72,7 @@ export function venueCover(venue) {
   return PLACEHOLDER_PHOTOS[h % PLACEHOLDER_PHOTOS.length]
 }
 
-// Same band on several weekdays collapses into one row; the weekdays are listed only when not all 7 share it.
+// Cung khung gio o nhieu thu duoc gop thanh mot dong; chi liet ke cac thu khi khong phai ca 7 ngay deu giong nhau.
 export function priceRows(rules) {
   const rows = new Map()
   for (const r of rules) {

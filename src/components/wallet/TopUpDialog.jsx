@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createTopUp, getTopUp, simulateTopUpPaid } from '../../utils/api'
 import { formatVnd } from '../../utils/format'
 import QrCode from './QrCode'
-import { coinsToVnd, isFinal, secondsLeft, TOP_UP_PRESETS, topUpError } from '../../utils/walletRules'
+import { coinsToVnd, isBankQr, isFinal, secondsLeft, TOP_UP_PRESETS, topUpError } from '../../utils/walletRules'
 
 const mmss = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 
@@ -161,7 +161,11 @@ export default function TopUpDialog({ onClose, onPaid, onToast }) {
           ) : (
             <>
               <div className="wl-qr-wrap">
-                <QrCode value={topUp.paymentUrl} />
+                {isBankQr(topUp) ? (
+                  <img src={topUp.paymentUrl} width={240} alt="Mã VietQR chuyển khoản" />
+                ) : (
+                  <QrCode value={topUp.paymentUrl} />
+                )}
               </div>
               <p className="wl-code">
                 Mã chuyển khoản <b>{topUp.transferCode}</b>{' '}
@@ -181,9 +185,13 @@ export default function TopUpDialog({ onClose, onPaid, onToast }) {
                   Hết hạn sau {mmss(secondsLeft(topUp.expiresAt, now))}
                 </p>
               )}
-              <a href={topUp.paymentUrl} target="_blank" rel="noreferrer">
-                Mở trang thanh toán
-              </a>
+              {isBankQr(topUp) ? (
+                <p className="ui-muted wl-tight">Mở app ngân hàng, quét mã. Coin sẽ tự cộng sau khi chuyển.</p>
+              ) : (
+                <a href={topUp.paymentUrl} target="_blank" rel="noreferrer">
+                  Mở trang thanh toán
+                </a>
+              )}
               {error && (
                 <p className="wl-err" role="alert">
                   {error.message}
@@ -192,7 +200,7 @@ export default function TopUpDialog({ onClose, onPaid, onToast }) {
             </>
           )}
           <div className="ui-actions">
-            {topUp.status === 'PENDING' && (
+            {topUp.status === 'PENDING' && !isBankQr(topUp) && (
               <button type="button" className="ui-btn primary" onClick={simulate} disabled={busy}>
                 {busy ? 'Đang xác nhận…' : 'Đã quét (giả lập)'}
               </button>

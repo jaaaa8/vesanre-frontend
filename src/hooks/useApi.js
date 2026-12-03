@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-// ponytail: deps are joined into a key, so they must be primitives (ids, page numbers, filter strings).
+// ponytail: deps duoc noi thanh mot key, nen phai la gia tri nguyen thuy (id, so trang, chuoi bo loc).
 export function useApi(fn, deps) {
   const [tick, setTick] = useState(0)
   const key = [...deps, tick].join('|')
